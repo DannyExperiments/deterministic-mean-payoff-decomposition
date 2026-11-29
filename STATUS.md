@@ -1,3 +1,5 @@
-# Status
+# Review and publication status
 
-Private release candidate for catalog Q3433. The full mathematical argument and source scope passed internal review. Lean 4.30 checks two closed-walk identities for integer-weighted lists. The finite diagnostic checks the return construction on all small binary transition graphs through four states. The PDF and illustrated guide were built locally. Remote CI and publication identifiers are pending authorized release.
+Deterministic mean-payoff automata do not always admit deterministic safety–liveness decompositions. The mathematical argument and literature search were independently reviewed within the project. The manuscript has not undergone external peer review. The scope of the Lean formalization and computational checks is recorded in the [claims matrix](CLAIMS_EVIDENCE_MATRIX.md).
+
+[Audited version 1.0.0](https://github.com/DannyExperiments/deterministic-mean-payoff-decomposition/releases/tag/v1.0.0) · [Zenodo archive](https://doi.org/10.5281/zenodo.24649897)
