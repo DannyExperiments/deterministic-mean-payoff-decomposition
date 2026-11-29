@@ -3,10 +3,18 @@ message: "Please cite the manuscript associated with this release."
 title: "Deterministic mean-payoff automata do not always admit deterministic safety–liveness decompositions"
 authors:
   - name: "DannyExperiments"
-version: "1.0.0"
 keywords:
   - quantitative automata
   - mean payoff
   - safety
   - liveness
   - deterministic weighted automata
+version: "1.0.0"
+repository-code: "https://github.com/DannyExperiments/deterministic-mean-payoff-decomposition"
+doi: "10.5281/zenodo.24649897"
+preferred-citation:
+  type: article
+  title: "Deterministic mean-payoff automata do not always admit deterministic safety–liveness decompositions"
+  authors:
+    - name: "DannyExperiments"
+  doi: "10.5281/zenodo.24649897"

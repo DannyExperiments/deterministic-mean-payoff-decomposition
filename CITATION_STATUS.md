@@ -1,3 +1,5 @@
 # Citation status
 
-Use [CITATION.cff](CITATION.cff) with the title and local candidate version. The original question is cited in the manuscript and in the [source references](paper/references.bib). This local candidate has no assigned repository identifier or version DOI.
+Cite *Deterministic mean-payoff automata do not always admit deterministic safety–liveness decompositions*, DannyExperiments. Record the Git commit of the copy consulted.
+
+Version 1.0.0 has Zenodo draft DOI `10.5281/zenodo.24649897` reserved. Registration and public resolution are pending publication of the Zenodo record.
