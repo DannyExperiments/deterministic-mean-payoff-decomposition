@@ -1,0 +1,64 @@
+\documentclass[a4paper,11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\title[Deterministic mean-payoff decomposition]{Deterministic mean-payoff automata do not always admit deterministic safety--liveness decompositions}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{9}{9}{8}{8}
+\DeclareMathSizes{8}{8}{8}{7}
+\begin{document}
+\begin{abstract}
+A three-state deterministic weighted automaton over a binary alphabet has neither a deterministic lower nor a deterministic upper mean-payoff safety--liveness decomposition. More strongly, its quantitative language cannot be written as the minimum of any safe majorant and a live language realized by a finite deterministic automaton with either mean-payoff convention. A mixed-label return walk forces all cycle weights in a reachable bottom component to coincide with the counts of one input letter.
+\end{abstract}
+\maketitle
+
+\section{Statement and construction}
+Boker, Henzinger, Mazzocchi, and Sara\c{c} study decompositions into pointwise minima of safe and live quantitative languages. In the discussion following Theorem 9.5 of their journal article, they ask whether deterministic lower and upper mean-payoff automata can be decomposed into deterministic automata in the corresponding class \cite{bhms}. The same question follows Theorem 77 in version 6 of their preprint \cite{preprint}.
+
+For a real-valued function \(F\) on infinite words, write
+\[
+F^*(u)=\sup_{v\in\{a,b\}^{\omega}}F(uv)
+\]
+at a finite prefix \(u\). Safety means \(F(w)=\inf_{u\preceq w}F^*(u)\) for every infinite word \(w\). Liveness means that for every \(w\) of value below \(\sup F\), there exists a real \(t>F(w)\) with \(F^*(u)\ge t\) for every finite prefix \(u\preceq w\). Lower and upper mean payoff respectively take the limit inferior and limit superior of the prefix averages of transition weights. The automata considered here are total and finite.
+
+\begin{theorem}
+There is a single three-state deterministic weighted automaton whose lower and upper mean-payoff languages each have the following property. If \(A=\min(B,C)\) and \(B\) is safe, then \(C\) cannot be both live and realizable by a finite deterministic weighted automaton with either lower or upper mean-payoff semantics.
+\end{theorem}
+
+Use an initial state \(I\) with weight-zero transitions on \(a\) to \(L\) and on \(b\) to \(H\). At \(L\), loop on \(a\) with weight 1 and on \(b\) with weight 0. Both loops at \(H\) have weight 2. Thus \(A(bv)=2\), while \(A(av)\) is the lower or upper asymptotic frequency of \(a\) in \(v\). The transition table lists next state and weight:
+\[
+\begin{array}{c|cc}
+ & a & b\\\hline
+ I & (L,0) & (H,0)\\
+ L & (L,1) & (L,0)\\
+ H & (H,2) & (H,2)
+\end{array}
+\]
+
+\section{Proof of the obstruction}
+\begin{proof}
+
+Suppose \(A=\min(B,C)\), with \(B\) safe and \(C\) live and realized by a finite deterministic mean-payoff automaton. Both factors majorize \(A\). Every nonempty prefix \(u\) of a word beginning with \(a\) has an extension \(ua^\omega\) of \(A\)-value 1. There is such an extension of the empty prefix as well. Therefore \(B^*(u)\ge1\) along every such word, and safety gives \(B(w)\ge1\) there. In particular \(C(w)=A(w)\) on the \(a\)-cylinder whenever \(A(w)<1\).
+
+In the transition graph of the automaton for \(C\), take a bottom strongly connected component \(K\) among states reachable after reading the first \(a\). Reachability is closed under all transitions, so both labels stay in \(K\). Fix a prefix \(p\) beginning with \(a\) which reaches \(K\). Every state of \(K\) is reachable by extending \(p\). Write \(W(D)\) for the weight of a finite walk \(D\), \(m(D)\) for its number of \(a\)-edges, and \(\ell(D)\) for its length. If a nonempty closed walk \(D\) in \(K\) contains a \(b\)-edge, reach its basepoint by extending \(p\) and repeat its label forever. The \(A\)-value is \(m(D)/\ell(D)<1\); determinism makes the \(C\)-run repeat \(D\), giving \(C\)-value \(W(D)/\ell(D)\). Both payoff conventions agree for this periodic tail, so \(W(D)=m(D)\).
+
+If a nonempty closed walk \(D\) contains only \(a\)-edges, take the \(b\)-edge from its basepoint and return inside \(K\) to form a return walk \(T\) containing \(b\). Both \(T\) and \(DT\) are closed walks containing \(b\). Subtracting their weight and count equalities again gives \(W(D)=m(D)\).
+
+On each edge in \(K\), subtract 1 from its weight if its label is \(a\) and 0 otherwise. Every closed walk now has adjusted weight zero. The adjusted weight of every finite path in \(K\) is uniformly bounded: erase segments between repeated states until the remaining path is simple, hence has at most \(|K|-1\) edges. Each erased segment has zero adjusted weight. Dividing by the length of the path shows that along each infinite continuation within \(K\), the difference between the original average weight and the \(a\)-frequency tends to zero. The fixed prefix \(p\) does not affect the asymptotic averages. Consequently \(C^*(p)=1\) and \(C(pa^\omega)=1\).
+
+By majorization of \(A\) on the \(b\)-cylinder, \(\sup C\ge2\). Liveness at \(pa^\omega\) would require a threshold strictly above 1 that survives every finite prefix, in particular \(p\). This contradicts \(C^*(p)=1\).
+\end{proof}
+
+\section{A worked return-walk calculation}
+Suppose the edges labeled \(aa\) form a closed walk \(D\) at a state and the edges labeled \(ba\) form a return walk \(T\) at the same state. The periods \(ba\) and \(aaba\) contain a \(b\), so the argument forces total weights 1 and 3, respectively. The walk \(D\) then has weight \(3-1=2\), even though \(a^\omega\) sits at the threshold where direct equality with the live factor was unavailable. The same subtraction applies to longer return walks and any basepoint in \(K\).
+
+\section{Scope}
+The proof applies to every safe factor, including ones without a finite-state representation. It leaves the nondeterministic decomposition theorem of \cite{bhms} applicable to the same examples. The associated Lean file checks the two integer-weighted walk identities used in the argument. The real-weight mean-payoff and liveness inference is the mathematical proof above.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

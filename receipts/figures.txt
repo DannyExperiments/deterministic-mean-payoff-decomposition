@@ -1,0 +1,2 @@
+All four guide selections updated their illustrated diagrams and active state in a lightweight DOM test.
+All four GIF frames decoded and reviewed visually at 880 × 480 pixels.

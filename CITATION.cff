@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript associated with this release."
+title: "Deterministic mean-payoff automata do not always admit deterministic safety–liveness decompositions"
+authors:
+  - name: "DannyExperiments"
+version: "1.0.0"
+keywords:
+  - quantitative automata
+  - mean payoff
+  - safety
+  - liveness
+  - deterministic weighted automata

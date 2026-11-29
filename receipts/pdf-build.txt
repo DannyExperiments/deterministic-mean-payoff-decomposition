@@ -1,0 +1,2 @@
+Tectonic 0.17.0 with an already cached bundle and SOURCE_DATE_EPOCH=1795910400. Two clean builds yielded identical two-page A4 PDFs. Both pages rendered with pdftoppm and visually reviewed. No overfull boxes or unresolved references.
+91dee8bf55804dda346dd07580dc9e53917d732c018771f69de0602a0dfbf7aa  paper/main.pdf

@@ -1,0 +1,1 @@
+Fresh out-of-tree Lean 4.30.0 lake build passed. Direct warnings-as-errors check matched lean-axioms.txt.

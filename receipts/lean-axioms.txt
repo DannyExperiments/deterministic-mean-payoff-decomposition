@@ -1,0 +1,2 @@
+'ClosedWalk.recover_pure_walk' depends on axioms: [propext, Quot.sound]
+'ClosedWalk.erase_balanced_segment' depends on axioms: [propext, Quot.sound]

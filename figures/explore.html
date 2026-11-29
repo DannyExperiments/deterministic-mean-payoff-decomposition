@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why deterministic mean payoff cannot decompose</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1eee6;color:#153831;font:18px system-ui,sans-serif}
+main{max-width:850px;margin:0 auto;padding:2rem 1.3rem}h1{font:700 clamp(2rem,7vw,4rem)/1.03 Georgia,serif;margin:0 0 1.3rem}
+nav{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem}button{font:inherit;padding:.4rem .65rem;border:1px solid #153831;color:inherit;background:white;border-radius:6px}
+button[aria-pressed=true]{background:#153831;color:white}button:focus-visible{outline:3px solid #c75529;outline-offset:2px}
+article{border-top:1px solid #7a8a7c;border-bottom:1px solid #7a8a7c;min-height:250px;padding:1rem 0}
+h2{margin:.3rem 0}.plan{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;padding:.7rem 0}
+.plan span{background:white;padding:.55rem .75rem;border-radius:8px;border:1px solid #7a8a7c}
+.plan .branches{display:grid;gap:.4rem}.plan b{color:#a13a1c}a{color:#153831}
+</style>
+<main>
+<h1>A prefix defeats liveness</h1>
+<nav aria-label="Proof steps">
+<button type="button" aria-pressed="true">Three states</button>
+<button type="button" aria-pressed="false">Safe majorant</button>
+<button type="button" aria-pressed="false">Return walk</button>
+<button type="button" aria-pressed="false">Contradiction</button>
+</nav>
+<article aria-live="polite" id="scene">
+<h2>The first letter selects a branch</h2>
+<div class="plan"><span>Start I</span><b>→</b><div class="branches"><span>a to L · loops a/1, b/0</span><span>b to H · both loops /2</span></div></div>
+<p>Both mean-payoff conventions give value 2 on the b-cylinder. On the a-cylinder they track the frequency of a.</p>
+</article>
+<p><a href="../proof/PROOF.md">Read the complete proof</a> · <a href="guide.gif">Animated guide</a></p>
+</main>
+<script>
+const frames = [
+  ["The first letter selects a branch", ["Start I","a to L · loops a/1, b/0","b to H · both loops /2"],
+    "Both mean-payoff conventions give value 2 on the b-cylinder. On the a-cylinder they track the frequency of a."],
+  ["Safety forces agreement below 1", ["Prefix starting in a","Continue with only a","A-value 1"],
+    "Every prefix on the a-cylinder can attain value 1. Thus the safe majorant is at least 1 there, and the other factor must agree with A wherever A is below 1."],
+  ["A mixed-label return recovers the pure walk", ["Closed a-only walk D","Return T contains b","Compare DT with T"],
+    "Repeat a closed walk containing b to force its weight to equal its count of a-edges. For the pure walk D, subtract the equalities for DT and T."],
+  ["The prefix p has exhausted the available value", ["Reach bottom component at p","C*(p) = 1","sup C ≥ 2"],
+    "Zero adjusted closed-walk weights force C to equal the a-frequency after p. With only a after p, the value is 1, yet no threshold above 1 survives p. Liveness fails."]
+];
+const buttons = Array.from(document.querySelectorAll("nav button"));
+const scene = document.querySelector("#scene");
+function render(index) {
+  const [title, steps, explanation] = frames[index];
+  const heading = document.createElement("h2");
+  heading.textContent = title;
+  const diagram = document.createElement("div");
+  diagram.className = "plan";
+  const branches = document.createElement("div");
+  branches.className = "branches";
+  steps.forEach((step, position) => {
+    if (position > 0 && (index !== 0 || position === 1)) {
+      const arrow = document.createElement("b");
+      arrow.textContent = "→";
+      arrow.setAttribute("aria-hidden", "true");
+      diagram.append(arrow);
+    }
+    const node = document.createElement("span");
+    node.textContent = step;
+    if (index === 0 && position > 0) {
+      branches.append(node);
+    } else {
+      diagram.append(node);
+    }
+  });
+  if (index === 0) diagram.append(branches);
+  const paragraph = document.createElement("p");
+  paragraph.textContent = explanation;
+  scene.replaceChildren(heading, diagram, paragraph);
+  buttons.forEach((button, position) => button.setAttribute("aria-pressed", String(position === index)));
+}
+buttons.forEach((button, index) => button.addEventListener("click", () => render(index)));
+render(0);
+</script>
+</html>

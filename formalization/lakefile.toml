@@ -1,0 +1,5 @@
+name = "deterministicMeanPayoff"
+version = "1.0.0"
+defaultTargets = ["ClosedWalk"]
+[[lean_lib]]
+name = "ClosedWalk"
